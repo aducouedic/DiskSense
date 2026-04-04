@@ -11,6 +11,7 @@ public sealed class DirectoryNode : ScanNode
 
     public void AddChild(ScanNode child)
     {
+        ArgumentNullException.ThrowIfNull(child);
         Children.Add(child);
         if (child is FileNode f)
         {
@@ -25,17 +26,28 @@ public sealed class DirectoryNode : ScanNode
             FileCount += d.FileCount;
             DirectoryCount += d.DirectoryCount + 1;
         }
+        else
+        {
+            throw new ArgumentOutOfRangeException(nameof(child),
+                $"Unsupported ScanNode subtype: {child.GetType().Name}");
+        }
     }
 
     public void SortChildrenBySize()
     {
-        Children.Sort((a, b) =>
+        var stack = new Stack<DirectoryNode>();
+        stack.Push(this);
+        while (stack.Count > 0)
         {
-            long sizeA = a is DirectoryNode da ? da.CumulativeSize : a.LogicalSize;
-            long sizeB = b is DirectoryNode db ? db.CumulativeSize : b.LogicalSize;
-            return sizeB.CompareTo(sizeA);
-        });
-        foreach (var child in Children.OfType<DirectoryNode>())
-            child.SortChildrenBySize();
+            var node = stack.Pop();
+            node.Children.Sort((a, b) =>
+            {
+                long sizeA = a is DirectoryNode da ? da.CumulativeSize : a.LogicalSize;
+                long sizeB = b is DirectoryNode db ? db.CumulativeSize : b.LogicalSize;
+                return sizeB.CompareTo(sizeA);
+            });
+            foreach (var child in node.Children.OfType<DirectoryNode>())
+                stack.Push(child);
+        }
     }
 }

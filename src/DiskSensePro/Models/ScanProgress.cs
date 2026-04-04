@@ -4,7 +4,7 @@ public sealed record ScanProgress(
     int FilesScanned,
     int DirectoriesScanned,
     long BytesScanned,
-    string CurrentPath,
+    string? CurrentPath,
     double FilesPerSecond,
     bool IsHashingPhase = false
 );

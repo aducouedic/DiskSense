@@ -1,0 +1,17 @@
+# Build artifacts
+bin/
+obj/
+
+# NuGet
+*.user
+*.suo
+.vs/
+packages/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Rider / VS
+*.DotSettings.user
+.idea/

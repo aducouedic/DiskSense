@@ -1,0 +1,83 @@
+<h2>Architecture — DiskSense Pro</h2>
+<p class="subtitle">C# · .NET 8 · WPF · MVVM · EXE portable self-contained</p>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem">
+
+  <!-- Couche UI -->
+  <div style="border:2px solid #6366f1;border-radius:10px;padding:1rem">
+    <div class="label" style="color:#6366f1">COUCHE UI — WPF / MVVM</div>
+    <div style="margin-top:.5rem;font-size:.85em;line-height:2">
+      <div style="background:rgba(99,102,241,0.1);border-radius:6px;padding:.3rem .6rem;margin:.2rem 0">MainWindow (shell, toolbar, status bar)</div>
+      <div style="background:rgba(99,102,241,0.1);border-radius:6px;padding:.3rem .6rem;margin:.2rem 0">TreeView — arborescence triée par taille</div>
+      <div style="background:rgba(99,102,241,0.1);border-radius:6px;padding:.3rem .6rem;margin:.2rem 0">FileListView — top N fichiers</div>
+      <div style="background:rgba(99,102,241,0.1);border-radius:6px;padding:.3rem .6rem;margin:.2rem 0">ExtensionView — stats par extension</div>
+      <div style="background:rgba(99,102,241,0.1);border-radius:6px;padding:.3rem .6rem;margin:.2rem 0">DuplicatesView — groupes doublons</div>
+      <div style="background:rgba(99,102,241,0.1);border-radius:6px;padding:.3rem .6rem;margin:.2rem 0">ErrorLogView — erreurs de scan</div>
+      <div style="background:rgba(99,102,241,0.1);border-radius:6px;padding:.3rem .6rem;margin:.2rem 0">TreemapView — heatmap (V2)</div>
+    </div>
+  </div>
+
+  <!-- ViewModels -->
+  <div style="border:2px solid #8b5cf6;border-radius:10px;padding:1rem">
+    <div class="label" style="color:#8b5cf6">VIEWMODELS — ObservableObject (CommunityToolkit)</div>
+    <div style="margin-top:.5rem;font-size:.85em;line-height:2">
+      <div style="background:rgba(139,92,246,0.1);border-radius:6px;padding:.3rem .6rem;margin:.2rem 0">MainViewModel — navigation, état global</div>
+      <div style="background:rgba(139,92,246,0.1);border-radius:6px;padding:.3rem .6rem;margin:.2rem 0">ScanViewModel — progression, annulation</div>
+      <div style="background:rgba(139,92,246,0.1);border-radius:6px;padding:.3rem .6rem;margin:.2rem 0">TreeViewModel — nœuds virtualisés</div>
+      <div style="background:rgba(139,92,246,0.1);border-radius:6px;padding:.3rem .6rem;margin:.2rem 0">FileListViewModel — tri, filtre, pagination</div>
+      <div style="background:rgba(139,92,246,0.1);border-radius:6px;padding:.3rem .6rem;margin:.2rem 0">ExtensionViewModel — agrégats</div>
+      <div style="background:rgba(139,92,246,0.1);border-radius:6px;padding:.3rem .6rem;margin:.2rem 0">DuplicatesViewModel</div>
+      <div style="background:rgba(139,92,246,0.1);border-radius:6px;padding:.3rem .6rem;margin:.2rem 0">SettingsViewModel — thème, langue</div>
+    </div>
+  </div>
+
+  <!-- Application -->
+  <div style="border:2px solid #0ea5e9;border-radius:10px;padding:1rem">
+    <div class="label" style="color:#0ea5e9">COUCHE APPLICATION — Orchestration</div>
+    <div style="margin-top:.5rem;font-size:.85em;line-height:2">
+      <div style="background:rgba(14,165,233,0.1);border-radius:6px;padding:.3rem .6rem;margin:.2rem 0">ScanOrchestrator — pilote le scan, threads, progress</div>
+      <div style="background:rgba(14,165,233,0.1);border-radius:6px;padding:.3rem .6rem;margin:.2rem 0">FilterEngine — prédicats composables</div>
+      <div style="background:rgba(14,165,233,0.1);border-radius:6px;padding:.3rem .6rem;margin:.2rem 0">ReportExporter — CSV / JSON / HTML</div>
+      <div style="background:rgba(14,165,233,0.1);border-radius:6px;padding:.3rem .6rem;margin:.2rem 0">HistoryManager — sessions JSON locale</div>
+      <div style="background:rgba(14,165,233,0.1);border-radius:6px;padding:.3rem .6rem;margin:.2rem 0">SnapshotComparator — diff entre 2 scans</div>
+    </div>
+  </div>
+
+  <!-- Core -->
+  <div style="border:2px solid #10b981;border-radius:10px;padding:1rem">
+    <div class="label" style="color:#10b981">COUCHE CORE — Moteur de scan</div>
+    <div style="margin-top:.5rem;font-size:.85em;line-height:2">
+      <div style="background:rgba(16,185,129,0.1);border-radius:6px;padding:.3rem .6rem;margin:.2rem 0">MftScanner — DeviceIoControl FSCTL_ENUM_USN_DATA</div>
+      <div style="background:rgba(16,185,129,0.1);border-radius:6px;padding:.3rem .6rem;margin:.2rem 0">FallbackScanner — EnumerateFileSystemEntries</div>
+      <div style="background:rgba(16,185,129,0.1);border-radius:6px;padding:.3rem .6rem;margin:.2rem 0">FileHasher — MD5 en parallèle (Parallel.ForEachAsync)</div>
+      <div style="background:rgba(16,185,129,0.1);border-radius:6px;padding:.3rem .6rem;margin:.2rem 0">DuplicateDetector — groupe par size→hash</div>
+      <div style="background:rgba(16,185,129,0.1);border-radius:6px;padding:.3rem .6rem;margin:.2rem 0">SymlinkGuard — anti-boucle par device+inode</div>
+      <div style="background:rgba(16,185,129,0.1);border-radius:6px;padding:.3rem .6rem;margin:.2rem 0">ErrorCollector — agrège les AccessDenied / IOError</div>
+    </div>
+  </div>
+
+  <!-- Infrastructure -->
+  <div style="border:2px solid #f59e0b;border-radius:10px;padding:1rem;grid-column:1/-1">
+    <div class="label" style="color:#f59e0b">COUCHE INFRASTRUCTURE — Windows API &amp; Stockage</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;margin-top:.5rem;font-size:.85em">
+      <div style="background:rgba(245,158,11,0.1);border-radius:6px;padding:.3rem .6rem">NativeMethods (P/Invoke) — CreateFile, DeviceIoControl, GetFileInformationByHandle</div>
+      <div style="background:rgba(245,158,11,0.1);border-radius:6px;padding:.3rem .6rem">AppSettings — JSON local (thème, langue, historique)</div>
+      <div style="background:rgba(245,158,11,0.1);border-radius:6px;padding:.3rem .6rem">Logger (Serilog) — fichier log rotatif, erreurs scan</div>
+    </div>
+  </div>
+
+</div>
+
+<div style="margin-top:1.5rem;padding:1rem;background:rgba(16,185,129,0.08);border-radius:8px;border-left:3px solid #10b981">
+  <p class="label">Flux de données principal</p>
+  <p style="font-size:.9em;margin-top:.5rem">
+    <strong>Utilisateur sélectionne un lecteur</strong>
+    → ScanOrchestrator détecte NTFS + droits admin
+    → MftScanner (ou FallbackScanner) énumère tous les fichiers
+    → FileHasher calcule les hashes en parallèle
+    → DuplicateDetector groupe les résultats
+    → ScanNode tree construit en mémoire
+    → ViewModels notifiés via IProgress&lt;ScanUpdate&gt;
+    → UI mis à jour en temps réel sur le thread UI
+  </p>
+</div>

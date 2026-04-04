@@ -1,0 +1,153 @@
+<h2>Layout de l'interface</h2>
+<p class="subtitle">Choisis la disposition principale de la fenêtre</p>
+
+<div class="options">
+
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A ★</div>
+    <div class="content">
+      <h3>3 zones — Arbre gauche · Contenu centre · Détails droite</h3>
+      <div class="mockup" style="margin-top:.75rem">
+        <div class="mockup-header">DiskSense Pro</div>
+        <div class="mockup-body" style="padding:0">
+          <div style="display:flex;height:320px;font-size:.75em">
+            <!-- Toolbar -->
+            <div style="position:absolute;display:none"></div>
+            <div style="display:flex;flex-direction:column;width:100%">
+              <!-- Toolbar -->
+              <div style="background:#1e293b;color:#94a3b8;padding:.4rem .8rem;display:flex;gap:1rem;align-items:center;font-size:.8em;border-bottom:1px solid #334155">
+                <span style="color:#6366f1;font-weight:700">▣ DiskSense</span>
+                <span>C:\</span><span>D:\</span><span>E:\</span>
+                <span style="margin-left:auto;color:#22c55e">▶ Scanner</span>
+                <span>⏹ Stop</span>
+                <span>☀ Thème</span>
+              </div>
+              <!-- Progress bar -->
+              <div style="background:#0f172a;height:3px">
+                <div style="background:#6366f1;width:65%;height:3px"></div>
+              </div>
+              <!-- Main 3 panels -->
+              <div style="display:flex;flex:1;overflow:hidden">
+                <!-- Left: Tree -->
+                <div style="width:240px;background:#0f172a;border-right:1px solid #1e293b;padding:.5rem;overflow:hidden">
+                  <div style="color:#64748b;font-size:.7em;margin-bottom:.3rem">ARBORESCENCE</div>
+                  <div style="color:#e2e8f0">▼ C:\ <span style="color:#6366f1;float:right">237 Go</span></div>
+                  <div style="color:#cbd5e1;padding-left:.8rem">▼ Windows <span style="color:#6366f1;float:right">28 Go</span></div>
+                  <div style="color:#94a3b8;padding-left:1.6rem">▶ System32 <span style="color:#64748b;float:right">12 Go</span></div>
+                  <div style="color:#94a3b8;padding-left:1.6rem">▶ WinSxS <span style="color:#64748b;float:right">9 Go</span></div>
+                  <div style="color:#cbd5e1;padding-left:.8rem">▼ Users <span style="color:#6366f1;float:right">45 Go</span></div>
+                  <div style="color:#94a3b8;padding-left:1.6rem">▶ albg9 <span style="color:#64748b;float:right">44 Go</span></div>
+                  <div style="color:#cbd5e1;padding-left:.8rem">▶ Program Files <span style="color:#64748b;float:right">18 Go</span></div>
+                  <div style="color:#cbd5e1;padding-left:.8rem">▶ ProgramData <span style="color:#64748b;float:right">6 Go</span></div>
+                </div>
+                <!-- Center: Tabs + Content -->
+                <div style="flex:1;background:#0f172a;display:flex;flex-direction:column">
+                  <!-- Tabs -->
+                  <div style="display:flex;background:#0d1520;border-bottom:1px solid #1e293b;font-size:.75em">
+                    <span style="padding:.4rem .8rem;color:#e2e8f0;border-bottom:2px solid #6366f1">Top fichiers</span>
+                    <span style="padding:.4rem .8rem;color:#64748b">Extensions</span>
+                    <span style="padding:.4rem .8rem;color:#64748b">Doublons</span>
+                    <span style="padding:.4rem .8rem;color:#64748b">Erreurs</span>
+                    <span style="padding:.4rem .8rem;color:#64748b">Treemap</span>
+                    <div style="margin-left:auto;padding:.3rem .6rem">
+                      <span style="background:#1e293b;color:#94a3b8;padding:.2rem .5rem;border-radius:4px;font-size:.85em">🔍 Recherche…</span>
+                    </div>
+                  </div>
+                  <!-- File list -->
+                  <div style="padding:.4rem;overflow:hidden">
+                    <div style="display:grid;grid-template-columns:1fr auto auto auto;gap:.3rem;color:#64748b;font-size:.7em;padding:.2rem .4rem;border-bottom:1px solid #1e293b">
+                      <span>Nom</span><span>Taille</span><span>Sur disque</span><span>Date</span>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr auto auto auto;gap:.3rem;font-size:.72em;padding:.2rem .4rem;background:rgba(99,102,241,0.1)">
+                      <span style="color:#e2e8f0">📄 pagefile.sys</span><span style="color:#f59e0b">16,0 Go</span><span style="color:#64748b">16,0 Go</span><span style="color:#64748b">—</span>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr auto auto auto;gap:.3rem;font-size:.72em;padding:.2rem .4rem">
+                      <span style="color:#cbd5e1">📄 hiberfil.sys</span><span style="color:#f59e0b">12,8 Go</span><span style="color:#64748b">12,8 Go</span><span style="color:#64748b">—</span>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr auto auto auto;gap:.3rem;font-size:.72em;padding:.2rem .4rem">
+                      <span style="color:#cbd5e1">📄 backup.vhdx</span><span style="color:#f59e0b">8,4 Go</span><span style="color:#64748b">8,4 Go</span><span style="color:#64748b">12/03/25</span>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr auto auto auto;gap:.3rem;font-size:.72em;padding:.2rem .4rem">
+                      <span style="color:#cbd5e1">📄 install.wim</span><span style="color:#ef4444">5,2 Go</span><span style="color:#64748b">5,2 Go</span><span style="color:#64748b">01/01/25</span>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr auto auto auto;gap:.3rem;font-size:.72em;padding:.2rem .4rem">
+                      <span style="color:#cbd5e1">📄 node_modules.tar</span><span style="color:#ef4444">3,1 Go</span><span style="color:#64748b">3,1 Go</span><span style="color:#64748b">15/02/25</span>
+                    </div>
+                  </div>
+                </div>
+                <!-- Right: Details panel -->
+                <div style="width:180px;background:#0d1520;border-left:1px solid #1e293b;padding:.5rem;font-size:.72em">
+                  <div style="color:#64748b;margin-bottom:.5rem">DÉTAILS</div>
+                  <div style="color:#94a3b8">pagefile.sys</div>
+                  <div style="height:1px;background:#1e293b;margin:.4rem 0"></div>
+                  <div style="color:#64748b">Taille logique</div>
+                  <div style="color:#f59e0b">16 384 Mo</div>
+                  <div style="color:#64748b;margin-top:.4rem">Sur disque</div>
+                  <div style="color:#e2e8f0">16 384 Mo</div>
+                  <div style="color:#64748b;margin-top:.4rem">Attributs</div>
+                  <div style="color:#e2e8f0">Système · Caché</div>
+                  <div style="color:#64748b;margin-top:.4rem">Modifié</div>
+                  <div style="color:#e2e8f0">Aujourd'hui</div>
+                  <div style="height:1px;background:#1e293b;margin:.6rem 0"></div>
+                  <div style="color:#6366f1;cursor:pointer">📂 Ouvrir dossier</div>
+                  <div style="color:#6366f1;margin-top:.3rem;cursor:pointer">📋 Copier chemin</div>
+                  <div style="color:#ef4444;margin-top:.3rem;cursor:pointer">🗑 Supprimer…</div>
+                </div>
+              </div>
+              <!-- Status bar -->
+              <div style="background:#0d1520;border-top:1px solid #1e293b;padding:.25rem .8rem;font-size:.7em;color:#64748b;display:flex;gap:1.5rem">
+                <span>237 Go / 512 Go</span>
+                <span>1 842 341 fichiers</span>
+                <span>142 683 dossiers</span>
+                <span style="margin-left:auto;color:#22c55e">✓ Scan terminé — 4,2s (MFT)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p style="margin-top:.5rem;font-size:.8em;color:#94a3b8">Layout type WizTree/TreeSize. Panneaux redimensionnables (GridSplitter). Thème sombre.</p>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>2 zones — Arbre gauche · Onglets à droite (plein écran)</h3>
+      <div class="mockup" style="margin-top:.75rem">
+        <div class="mockup-header">DiskSense Pro</div>
+        <div class="mockup-body" style="padding:0">
+          <div style="display:flex;height:200px;font-size:.75em">
+            <div style="display:flex;flex-direction:column;width:100%">
+              <div style="background:#1e293b;color:#94a3b8;padding:.4rem .8rem;display:flex;gap:1rem;font-size:.8em;border-bottom:1px solid #334155">
+                <span style="color:#6366f1;font-weight:700">▣ DiskSense</span>
+                <span>C:\</span><span>D:\</span>
+                <span style="margin-left:auto;color:#22c55e">▶ Scanner</span>
+              </div>
+              <div style="display:flex;flex:1">
+                <div style="width:220px;background:#0f172a;border-right:1px solid #1e293b;padding:.5rem;font-size:.8em">
+                  <div style="color:#e2e8f0">▼ C:\ 237 Go</div>
+                  <div style="padding-left:.8rem;color:#94a3b8">▶ Windows 28 Go</div>
+                  <div style="padding-left:.8rem;color:#94a3b8">▶ Users 45 Go</div>
+                </div>
+                <div style="flex:1;background:#0f172a;padding:.5rem">
+                  <div style="display:flex;gap:.5rem;margin-bottom:.5rem;font-size:.8em">
+                    <span style="background:#6366f1;color:white;padding:.2rem .5rem;border-radius:4px">Top fichiers</span>
+                    <span style="color:#64748b;padding:.2rem .5rem">Extensions</span>
+                    <span style="color:#64748b;padding:.2rem .5rem">Doublons</span>
+                  </div>
+                  <div style="color:#94a3b8;font-size:.8em">Le panneau Détails est intégré dans les onglets (pas de panel fixe à droite). Plus d'espace pour le contenu central.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p style="margin-top:.5rem;font-size:.8em;color:#94a3b8">Plus simple, plus d'espace central. Détails dans un panneau flottant au clic.</p>
+    </div>
+  </div>
+
+</div>
+
+<div style="margin-top:1rem;padding:.75rem;background:rgba(99,102,241,0.08);border-radius:8px;font-size:.85em">
+  <strong>Recommandation :</strong> Option A — le panneau Détails fixe à droite est essentiel pour la productivité (pas besoin de clic supplémentaire pour voir les infos d'un fichier). Les 3 panneaux sont tous redimensionnables via GridSplitter.
+</div>

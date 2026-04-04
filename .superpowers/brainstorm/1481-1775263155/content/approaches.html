@@ -1,0 +1,94 @@
+<h2>3 approches architecturales</h2>
+<p class="subtitle">Contraintes : EXE portable · FR/EN · UAC auto · Hash pendant le scan</p>
+
+<div class="options">
+
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A ★</div>
+    <div class="content">
+      <h3>C# + .NET 8 + WPF <span style="font-size:0.75em;color:#22c55e">[RECOMMANDÉ]</span></h3>
+      <p>Moteur de scan en C# pur avec P/Invoke pour la MFT. UI WPF avec VirtualizingStackPanel, DataGrid, TreeView. Single-file publish → un seul <code>.exe</code> self-contained.</p>
+      <div class="pros-cons">
+        <div class="pros">
+          <h4>Pour</h4>
+          <ul>
+            <li>Vrai EXE portable autonome (publish self-contained)</li>
+            <li>P/Invoke DeviceIoControl pour MFT nativement en C#</li>
+            <li>Manifest UAC intégré dans le projet</li>
+            <li>WPF = le meilleur pour grilles/arbres data-heavy</li>
+            <li>async/await + CancellationToken natifs</li>
+            <li>ResourceDictionary pour i18n FR/EN</li>
+            <li>Écosystème mûr, docs abondantes</li>
+          </ul>
+        </div>
+        <div class="cons">
+          <h4>Contre</h4>
+          <ul>
+            <li>WPF perçu comme "vieillissant" (mais très maintenu sur .NET 8)</li>
+            <li>EXE lourd (~60 Mo self-contained)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>C# + .NET 8 + WinUI 3 / Windows App SDK</h3>
+      <p>UI Fluent Design moderne. Même moteur C# pour le scan. Packaging MSIX natif.</p>
+      <div class="pros-cons">
+        <div class="pros">
+          <h4>Pour</h4>
+          <ul>
+            <li>UI la plus moderne sur Windows 11</li>
+            <li>Fluent Design, animations fluides</li>
+            <li>Feuille de route Microsoft officielle</li>
+          </ul>
+        </div>
+        <div class="cons">
+          <h4>Contre</h4>
+          <ul>
+            <li><strong>Incompatible avec l'EXE portable</strong> — nécessite Windows App SDK runtime installé</li>
+            <li>Framework encore en maturation (bugs, limitations)</li>
+            <li>Complexité de packaging accrue</li>
+            <li>Moins adapté aux grilles de données denses</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Rust (moteur) + C# WPF (UI) — Hybride DLL</h3>
+      <p>Cœur de scan Rust compilé en DLL native appelée depuis C# via P/Invoke. UI WPF en C#.</p>
+      <div class="pros-cons">
+        <div class="pros">
+          <h4>Pour</h4>
+          <ul>
+            <li>Performances maximales sur le scan (mémoire, CPU)</li>
+            <li>Rust = idéal pour parsing MFT bas niveau</li>
+            <li>Pas de GC pause pendant le scan</li>
+          </ul>
+        </div>
+        <div class="cons">
+          <h4>Contre</h4>
+          <ul>
+            <li>Complexité build × 2 (toolchain Rust + .NET)</li>
+            <li>Interop C# ↔ Rust plus fragile à maintenir</li>
+            <li>Le gain de perf est marginal vs C# unsafe/P/Invoke bien écrit</li>
+            <li>Curve d'apprentissage Rust</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="section" style="margin-top:2rem;padding:1rem;background:rgba(34,197,94,0.08);border-radius:8px;border-left:3px solid #22c55e">
+  <p class="label">Verdict</p>
+  <p><strong>A — C# + .NET 8 + WPF</strong> est la seule option qui satisfait les 4 contraintes simultanément : EXE portable, UAC, MFT natif, i18n. La lecture MFT via <code>DeviceIoControl</code> + <code>FSCTL_ENUM_USN_DATA</code> est parfaitement réalisable en C# avec du code <code>unsafe</code> et P/Invoke — pas besoin de Rust pour ça.</p>
+</div>

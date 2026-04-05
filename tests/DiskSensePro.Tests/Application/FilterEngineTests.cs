@@ -65,4 +65,25 @@ public class FilterEngineTests
         var filter = new FilterEngine();
         Assert.Equal(2, files.Count(filter.Matches));
     }
+
+    [Fact]
+    public void NameContains_FiltersBySubstring()
+    {
+        var files = new[] { MakeFile("report_2025.txt", 100), MakeFile("image.jpg", 100) };
+        var filter = new FilterEngine { NameContains = "report" };
+        var result = files.Where(filter.Matches).ToList();
+        Assert.Single(result);
+        Assert.Equal("report_2025.txt", result[0].Name);
+    }
+
+    [Fact]
+    public void ModifiedBefore_FiltersRecentFiles()
+    {
+        var old = MakeFile("old.txt", 100, DateTime.UtcNow.AddDays(-10));
+        var recent = MakeFile("recent.txt", 100, DateTime.UtcNow.AddDays(-1));
+        var filter = new FilterEngine { ModifiedBefore = DateTime.UtcNow.AddDays(-5) };
+        var result = new[] { old, recent }.Where(filter.Matches).ToList();
+        Assert.Single(result);
+        Assert.Equal("old.txt", result[0].Name);
+    }
 }

@@ -23,7 +23,7 @@ public static class ReportExporter
                 EscapeCsv(f.Name),
                 f.LogicalSize,
                 f.AllocatedSize,
-                f.LastWriteTime.ToString("yyyy-MM-dd HH:mm:ss"),
+                f.LastWriteTime.ToString("yyyy-MM-ddTHH:mm:ssZ"),
                 EscapeCsv(f.Md5Hash ?? "")
             );
             await writer.WriteLineAsync(line);
@@ -32,9 +32,6 @@ public static class ReportExporter
 
     public static async Task ExportJsonAsync(DiskScanResult result, string outputPath)
     {
-        var allFiles = new List<FileNode>();
-        CollectFiles(result.RootNode, allFiles);
-
         var payload = new
         {
             totalLogicalSize = result.TotalLogicalSize,
@@ -93,7 +90,7 @@ public static class ReportExporter
 
     private static string EscapeCsv(string value)
     {
-        if (value.Contains(',') || value.Contains('"') || value.Contains('\n'))
+        if (value.Contains(',') || value.Contains('"') || value.Contains('\n') || value.Contains('\r'))
             return $"\"{value.Replace("\"", "\"\"")}\"";
         return value;
     }

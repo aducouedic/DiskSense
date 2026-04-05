@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using DiskSensePro.Application;
 using DiskSensePro.Models;
 using Microsoft.Win32;
 
@@ -51,5 +52,22 @@ public partial class MainViewModel : ViewModelBase
     partial void OnSelectedNodeChanged(TreeNodeViewModel? value)
     {
         DetailsNode = value?.Node;
+    }
+
+    [RelayCommand]
+    private async Task Export()
+    {
+        if (Scan.CurrentSession?.Result is null) return;
+        var dialog = new Microsoft.Win32.SaveFileDialog
+        {
+            Filter = "CSV files (*.csv)|*.csv|JSON files (*.json)|*.json",
+            DefaultExt = ".csv"
+        };
+        if (dialog.ShowDialog() != true) return;
+        var path = dialog.FileName;
+        if (path.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+            await ReportExporter.ExportJsonAsync(Scan.CurrentSession.Result, path);
+        else
+            await ReportExporter.ExportCsvAsync(Scan.CurrentSession.Result, path);
     }
 }

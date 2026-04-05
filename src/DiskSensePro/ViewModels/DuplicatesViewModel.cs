@@ -6,13 +6,18 @@ namespace DiskSensePro.ViewModels;
 
 public partial class DuplicatesViewModel : ViewModelBase
 {
-    [ObservableProperty] private ObservableCollection<DuplicateGroup> _groups = [];
+    public ObservableCollection<DuplicateGroup> Groups { get; } = [];
     [ObservableProperty] private long _totalWastedSpace;
 
     public void Load(IEnumerable<DuplicateGroup> groups)
     {
-        var list = groups.ToList();
-        Groups = new ObservableCollection<DuplicateGroup>(list);
-        TotalWastedSpace = list.Sum(g => g.WastedSpace);
+        Groups.Clear();
+        long wasted = 0;
+        foreach (var g in groups)
+        {
+            Groups.Add(g);
+            wasted += g.WastedSpace;
+        }
+        TotalWastedSpace = wasted;
     }
 }

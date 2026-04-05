@@ -11,7 +11,9 @@ public partial class ScanViewModel : ViewModelBase
 {
     private CancellationTokenSource? _cts;
 
-    [ObservableProperty] private bool _isScanning;
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(CancelScanCommand))]
+    private bool _isScanning;
     [ObservableProperty] private string _statusText = string.Empty;
     [ObservableProperty] private int _filesScanned;
     [ObservableProperty] private int _directoriesScanned;
@@ -25,6 +27,7 @@ public partial class ScanViewModel : ViewModelBase
     [RelayCommand(CanExecute = nameof(CanScan))]
     private async Task ScanAsync(string rootPath)
     {
+        _cts?.Dispose();
         _cts = new CancellationTokenSource();
         IsScanning = true;
         StatusText = "Scanning...";

@@ -6,8 +6,12 @@ namespace DiskSensePro.ViewModels;
 
 public partial class ExtensionViewModel : ViewModelBase
 {
-    [ObservableProperty] private ObservableCollection<ExtensionStat> _stats = [];
+    public ObservableCollection<ExtensionStat> Stats { get; } = [];
 
     public void Load(IEnumerable<ExtensionStat> stats)
-        => Stats = new ObservableCollection<ExtensionStat>(stats);
+    {
+        Stats.Clear();
+        foreach (var s in stats)
+            Stats.Add(s);
+    }
 }

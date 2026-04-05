@@ -17,7 +17,9 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty] private TreeNodeViewModel? _rootNode;
     [ObservableProperty] private TreeNodeViewModel? _selectedNode;
     [ObservableProperty] private ScanNode? _detailsNode;
-    [ObservableProperty] private string _selectedPath = string.Empty;
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(StartScanCommand))]
+    private string _selectedPath = string.Empty;
 
     public MainViewModel()
     {
@@ -32,12 +34,13 @@ public partial class MainViewModel : ViewModelBase
             SelectedPath = dialog.FolderName;
     }
 
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(CanStartScan))]
     private async Task StartScan()
     {
-        if (!string.IsNullOrWhiteSpace(SelectedPath))
-            await Scan.ScanCommand.ExecuteAsync(SelectedPath);
+        await Scan.ScanCommand.ExecuteAsync(SelectedPath);
     }
+
+    private bool CanStartScan() => !string.IsNullOrWhiteSpace(SelectedPath) && !Scan.IsScanning;
 
     private void OnScanCompleted(ScanSession session)
     {
@@ -58,16 +61,24 @@ public partial class MainViewModel : ViewModelBase
     private async Task Export()
     {
         if (Scan.CurrentSession?.Result is null) return;
-        var dialog = new Microsoft.Win32.SaveFileDialog
+        var dialog = new SaveFileDialog
         {
             Filter = "CSV files (*.csv)|*.csv|JSON files (*.json)|*.json",
             DefaultExt = ".csv"
         };
         if (dialog.ShowDialog() != true) return;
         var path = dialog.FileName;
-        if (path.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
-            await ReportExporter.ExportJsonAsync(Scan.CurrentSession.Result, path);
-        else
-            await ReportExporter.ExportCsvAsync(Scan.CurrentSession.Result, path);
+        try
+        {
+            if (path.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+                await ReportExporter.ExportJsonAsync(Scan.CurrentSession.Result, path);
+            else
+                await ReportExporter.ExportCsvAsync(Scan.CurrentSession.Result, path);
+        }
+        catch (Exception ex)
+        {
+            Infrastructure.AppLogger.Log.Error(ex, "Export failed to {Path}", path);
+            Scan.StatusText = $"Export failed: {ex.Message}";
+        }
     }
 }

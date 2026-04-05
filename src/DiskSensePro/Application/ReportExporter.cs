@@ -44,7 +44,7 @@ public static class ReportExporter
                 name = f.Name,
                 logicalSize = f.LogicalSize,
                 allocatedSize = f.AllocatedSize,
-                lastWriteTime = f.LastWriteTime,
+                lastWriteTime = f.LastWriteTime.ToString("yyyy-MM-ddTHH:mm:ssZ"),
                 md5Hash = f.Md5Hash
             }),
             extensionStats = result.ExtensionStats.Select(e => new
@@ -66,7 +66,7 @@ public static class ReportExporter
                 path = e.Path,
                 type = e.Type.ToString(),
                 message = e.Message,
-                occurredAt = e.OccurredAt
+                occurredAt = e.OccurredAt.ToString("yyyy-MM-ddTHH:mm:ssZ")
             })
         };
 

@@ -17,7 +17,7 @@
     <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
   </Style>
 
-  <Style x:Key="DarkDataGrid" TargetType="DataGrid">
+  <Style x:Key="AppDataGrid" TargetType="DataGrid">
     <Setter Property="Background" Value="{StaticResource BackgroundBrush}"/>
     <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
     <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
@@ -44,7 +44,7 @@
     <Setter Property="FontSize" Value="11"/>
   </Style>
 
-  <Style x:Key="DarkTreeView" TargetType="TreeView">
+  <Style x:Key="AppTreeView" TargetType="TreeView">
     <Setter Property="Background" Value="{StaticResource BackgroundBrush}"/>
     <Setter Property="BorderThickness" Value="0"/>
   </Style>

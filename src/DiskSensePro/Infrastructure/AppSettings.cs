@@ -24,15 +24,26 @@ public sealed class AppSettings
                 return JsonSerializer.Deserialize<AppSettings>(json) ?? new AppSettings();
             }
         }
-        catch { /* return defaults on any error */ }
+        catch (Exception ex)
+        {
+            AppLogger.Log.Warning(ex, "Settings load failed, using defaults");
+        }
         return new AppSettings();
     }
 
+    private static readonly JsonSerializerOptions _writeOptions = new() { WriteIndented = true };
+
     public void Save()
     {
-        Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath)!);
-        File.WriteAllText(SettingsPath, JsonSerializer.Serialize(this,
-            new JsonSerializerOptions { WriteIndented = true }));
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(SettingsPath)!);
+            File.WriteAllText(SettingsPath, JsonSerializer.Serialize(this, _writeOptions));
+        }
+        catch (Exception ex)
+        {
+            AppLogger.Log.Warning(ex, "Failed to save settings");
+        }
     }
 
     private static string DetectLanguage()

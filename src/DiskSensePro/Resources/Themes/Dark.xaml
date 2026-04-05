@@ -31,7 +31,7 @@
   </Style>
 
   <!-- DataGrid base style -->
-  <Style x:Key="DarkDataGrid" TargetType="DataGrid">
+  <Style x:Key="AppDataGrid" TargetType="DataGrid">
     <Setter Property="Background" Value="{StaticResource BackgroundBrush}"/>
     <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
     <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
@@ -60,7 +60,7 @@
   </Style>
 
   <!-- TreeView style -->
-  <Style x:Key="DarkTreeView" TargetType="TreeView">
+  <Style x:Key="AppTreeView" TargetType="TreeView">
     <Setter Property="Background" Value="{StaticResource BackgroundBrush}"/>
     <Setter Property="BorderThickness" Value="0"/>
   </Style>

@@ -19,8 +19,12 @@ public partial class App : System.Windows.Application
         base.OnExit(e);
     }
 
+    private static readonly HashSet<string> _validThemes = ["Dark", "Light"];
+
     public static void ApplyTheme(string theme)
     {
+        if (!_validThemes.Contains(theme))
+            theme = "Dark";
         var dict = new ResourceDictionary
         {
             Source = new Uri($"/Resources/Themes/{theme}.xaml", UriKind.Relative)

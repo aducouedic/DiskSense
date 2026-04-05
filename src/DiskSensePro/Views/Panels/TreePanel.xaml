@@ -3,9 +3,6 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="clr-namespace:DiskSensePro.ViewModels"
              xmlns:conv="clr-namespace:DiskSensePro.Converters">
-  <UserControl.Resources>
-    <conv:SingleItemConverter x:Key="SingleItemConverter"/>
-  </UserControl.Resources>
   <TreeView ItemsSource="{Binding RootNode, Converter={StaticResource SingleItemConverter}}"
             Style="{StaticResource AppTreeView}"
             SelectedItemChanged="TreeView_SelectedItemChanged"
@@ -16,11 +13,11 @@
                                 ItemsSource="{Binding Children}">
         <DockPanel MinWidth="200">
           <TextBlock Text="{Binding Icon}" Margin="0,0,4,0" VerticalAlignment="Center"/>
-          <TextBlock Text="{Binding Name}" Foreground="{StaticResource TextPrimaryBrush}"
-                     VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="150"/>
           <TextBlock Text="{Binding SizeDisplay}" DockPanel.Dock="Right"
                      Foreground="{StaticResource AccentBrush}" FontSize="11"
                      HorizontalAlignment="Right" Margin="8,0,4,0"/>
+          <TextBlock Text="{Binding Name}" Foreground="{StaticResource TextPrimaryBrush}"
+                     VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
         </DockPanel>
       </HierarchicalDataTemplate>
     </TreeView.Resources>

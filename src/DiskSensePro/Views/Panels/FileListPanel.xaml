@@ -8,7 +8,8 @@
   <DataGrid ItemsSource="{Binding Files}"
             SelectedItem="{Binding SelectedFile}"
             Style="{StaticResource AppDataGrid}"
-            VirtualizingPanel.IsVirtualizing="True">
+            VirtualizingPanel.IsVirtualizing="True"
+            VirtualizingPanel.VirtualizationMode="Recycling">
     <DataGrid.Columns>
       <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="200"/>
       <DataGridTextColumn Header="Path" Binding="{Binding FullPath}" Width="*"/>

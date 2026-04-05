@@ -13,8 +13,9 @@
       <DataGrid.Columns>
         <DataGridTextColumn Header="MD5" Binding="{Binding Md5Hash}" Width="220"/>
         <DataGridTextColumn Header="File size" Binding="{Binding FileSize, Converter={StaticResource SizeConv}}"
-                            Width="90"/>
-        <DataGridTextColumn Header="Count" Binding="{Binding Files.Count}" Width="60"/>
+                            Width="90" ElementStyle="{StaticResource RightAlignedCell}"/>
+        <DataGridTextColumn Header="Count" Binding="{Binding Files.Count}" Width="60"
+                            ElementStyle="{StaticResource RightAlignedCell}"/>
         <DataGridTextColumn Header="Wasted" Binding="{Binding WastedSpace, Converter={StaticResource SizeConv}}"
                             Width="90" ElementStyle="{StaticResource RightAlignedCell}"/>
       </DataGrid.Columns>

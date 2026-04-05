@@ -36,6 +36,12 @@ public partial class DetailsPanel : UserControl
         {
             if (System.IO.File.Exists(path)) System.IO.File.Delete(path);
             else if (System.IO.Directory.Exists(path)) System.IO.Directory.Delete(path, recursive: true);
+            // Notify ViewModel to clear selection
+            if (System.Windows.Window.GetWindow(this)?.DataContext is ViewModels.MainViewModel vm)
+            {
+                vm.SelectedNode = null;
+                vm.DetailsNode = null;
+            }
         }
         catch (Exception ex)
         {

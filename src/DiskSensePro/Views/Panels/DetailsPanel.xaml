@@ -4,7 +4,6 @@
              xmlns:conv="clr-namespace:DiskSensePro.Converters">
   <UserControl.Resources>
     <conv:FileSizeConverter x:Key="SizeConv"/>
-    <conv:NullToVisibilityConverter x:Key="NullToVisConverter"/>
   </UserControl.Resources>
   <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="10">
     <StackPanel>
@@ -14,7 +13,7 @@
       <TextBlock Text="Select a file or folder" Foreground="{StaticResource TextSecondaryBrush}"
                  FontStyle="Italic" Visibility="{Binding Converter={StaticResource NullToVisConverter}}"/>
 
-      <StackPanel>
+      <StackPanel Visibility="{Binding Converter={StaticResource NullToVisConverter}, ConverterParameter=Invert}">
         <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="13"
                    Foreground="{StaticResource TextPrimaryBrush}" TextWrapping="Wrap"/>
         <Separator Margin="0,6" Background="{StaticResource BorderBrush}"/>

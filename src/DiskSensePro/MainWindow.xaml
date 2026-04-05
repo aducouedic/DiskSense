@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="clr-namespace:DiskSensePro.ViewModels"
         xmlns:conv="clr-namespace:DiskSensePro.Converters"
+        xmlns:panels="clr-namespace:DiskSensePro.Views.Panels"
         Title="DiskSense Pro" Height="750" Width="1280" MinWidth="900" MinHeight="500"
         Style="{StaticResource MainWindowStyle}">
 
@@ -14,6 +15,9 @@
     <conv:FileSizeConverter x:Key="SizeConv"/>
     <conv:PercentageConverter x:Key="PctConv"/>
     <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+    <conv:SingleItemConverter x:Key="SingleItemConverter"/>
+    <conv:InverseBoolConverter x:Key="InverseBool"/>
+    <conv:NullToVisibilityConverter x:Key="NullToVisConverter"/>
   </Window.Resources>
 
   <DockPanel>
@@ -89,10 +93,9 @@
         <ColumnDefinition Width="200" MinWidth="150" MaxWidth="400"/>
       </Grid.ColumnDefinitions>
 
-      <!-- Left: Directory tree (placeholder until Task 15) -->
+      <!-- Left: Directory tree -->
       <Border Grid.Column="0" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0">
-        <TextBlock Text="Tree panel" Foreground="{StaticResource TextSecondaryBrush}"
-                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <panels:TreePanel/>
       </Border>
 
       <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch"
@@ -102,30 +105,25 @@
       <TabControl Grid.Column="2" Background="{StaticResource BackgroundBrush}"
                   BorderThickness="0">
         <TabItem Header="Top Files">
-          <TextBlock Text="File list panel" Foreground="{StaticResource TextSecondaryBrush}"
-                     HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          <panels:FileListPanel DataContext="{Binding FileList}"/>
         </TabItem>
         <TabItem Header="Extensions">
-          <TextBlock Text="Extensions panel" Foreground="{StaticResource TextSecondaryBrush}"
-                     HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          <panels:ExtensionPanel DataContext="{Binding Extensions}"/>
         </TabItem>
         <TabItem Header="Duplicates">
-          <TextBlock Text="Duplicates panel" Foreground="{StaticResource TextSecondaryBrush}"
-                     HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          <panels:DuplicatesPanel DataContext="{Binding Duplicates}"/>
         </TabItem>
         <TabItem Header="Errors">
-          <TextBlock Text="Error log panel" Foreground="{StaticResource TextSecondaryBrush}"
-                     HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          <panels:ErrorLogPanel DataContext="{Binding Scan.CurrentSession.Result.Errors}"/>
         </TabItem>
       </TabControl>
 
       <GridSplitter Grid.Column="3" HorizontalAlignment="Stretch"
                     Background="{StaticResource BorderBrush}"/>
 
-      <!-- Right: Details (placeholder until Task 15) -->
+      <!-- Right: Details -->
       <Border Grid.Column="4" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1,0,0,0">
-        <TextBlock Text="Details panel" Foreground="{StaticResource TextSecondaryBrush}"
-                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <panels:DetailsPanel DataContext="{Binding DetailsNode}"/>
       </Border>
     </Grid>
   </DockPanel>

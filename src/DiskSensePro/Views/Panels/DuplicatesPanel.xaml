@@ -1,0 +1,23 @@
+<UserControl x:Class="DiskSensePro.Views.Panels.DuplicatesPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:DiskSensePro.Converters">
+  <UserControl.Resources>
+    <conv:FileSizeConverter x:Key="SizeConv"/>
+  </UserControl.Resources>
+  <DockPanel>
+    <TextBlock DockPanel.Dock="Top" Margin="8,4"
+               Foreground="{StaticResource WarningBrush}" FontSize="12"
+               Text="{Binding TotalWastedSpace, Converter={StaticResource SizeConv}, StringFormat='Wasted space: {0}'}"/>
+    <DataGrid ItemsSource="{Binding Groups}" Style="{StaticResource AppDataGrid}">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="MD5" Binding="{Binding Md5Hash}" Width="220"/>
+        <DataGridTextColumn Header="File size" Binding="{Binding FileSize, Converter={StaticResource SizeConv}}"
+                            Width="90"/>
+        <DataGridTextColumn Header="Count" Binding="{Binding Files.Count}" Width="60"/>
+        <DataGridTextColumn Header="Wasted" Binding="{Binding WastedSpace, Converter={StaticResource SizeConv}}"
+                            Width="90" ElementStyle="{StaticResource RightAlignedCell}"/>
+      </DataGrid.Columns>
+    </DataGrid>
+  </DockPanel>
+</UserControl>

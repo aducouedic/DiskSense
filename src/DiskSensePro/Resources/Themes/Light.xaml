@@ -72,4 +72,20 @@
       </Setter.Value>
     </Setter>
   </Style>
+
+  <Style x:Key="RightAlignedCell" TargetType="TextBlock">
+    <Setter Property="HorizontalAlignment" Value="Right"/>
+  </Style>
+
+  <Style x:Key="LabelStyle" TargetType="TextBlock">
+    <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+    <Setter Property="FontSize" Value="10"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+
+  <Style x:Key="ValueStyle" TargetType="TextBlock">
+    <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    <Setter Property="FontSize" Value="12"/>
+    <Setter Property="TextWrapping" Value="Wrap"/>
+  </Style>
 </ResourceDictionary>

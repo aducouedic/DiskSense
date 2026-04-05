@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Scan_Button" xml:space="preserve"><value>▶ Scanner</value></data>
+  <data name="Stop_Button" xml:space="preserve"><value>⏹ Arrêter</value></data>
+  <data name="Browse_Button" xml:space="preserve"><value>📂 Parcourir</value></data>
+  <data name="Export_Button" xml:space="preserve"><value>⬇ Exporter</value></data>
+  <data name="Tab_TopFiles" xml:space="preserve"><value>Top Fichiers</value></data>
+  <data name="Tab_Extensions" xml:space="preserve"><value>Extensions</value></data>
+  <data name="Tab_Duplicates" xml:space="preserve"><value>Doublons</value></data>
+  <data name="Tab_Errors" xml:space="preserve"><value>Erreurs</value></data>
+  <data name="Status_Ready" xml:space="preserve"><value>Prêt. Sélectionnez un lecteur ou dossier à scanner.</value></data>
+  <data name="Status_Scanning" xml:space="preserve"><value>Analyse en cours...</value></data>
+  <data name="Status_Done" xml:space="preserve"><value>Analyse terminée.</value></data>
+  <data name="Status_Cancelled" xml:space="preserve"><value>Analyse annulée.</value></data>
+  <data name="Details_Title" xml:space="preserve"><value>DÉTAILS</value></data>
+  <data name="Details_LogicalSize" xml:space="preserve"><value>Taille logique</value></data>
+  <data name="Details_AllocatedSize" xml:space="preserve"><value>Sur disque</value></data>
+  <data name="Details_Modified" xml:space="preserve"><value>Modifié</value></data>
+  <data name="Details_Created" xml:space="preserve"><value>Créé</value></data>
+  <data name="Action_OpenFolder" xml:space="preserve"><value>📂 Ouvrir le dossier</value></data>
+  <data name="Action_CopyPath" xml:space="preserve"><value>📋 Copier le chemin</value></data>
+  <data name="Action_Delete" xml:space="preserve"><value>🗑 Supprimer…</value></data>
+  <data name="Confirm_Delete_Title" xml:space="preserve"><value>Confirmer la suppression</value></data>
+  <data name="Confirm_Delete_Message" xml:space="preserve"><value>Supprimer définitivement ?</value></data>
+</root>

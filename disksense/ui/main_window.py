@@ -1,4 +1,6 @@
 import logging
+import platform
+import subprocess
 from pathlib import Path
 
 from PyQt6.QtWidgets import (
@@ -133,12 +135,42 @@ class MainWindow(QMainWindow):
         self._btn_scan.setEnabled(bool(text.strip()) and self._worker is None)
 
     def _browse(self) -> None:
-        path = QFileDialog.getExistingDirectory(
-            self, t('folder_dialog'), "",
-            QFileDialog.Option(0)
-        )
+        path = self._pick_folder_native() or self._pick_folder_qt()
         if path:
             self._path_input.setText(path)
+
+    def _pick_folder_native(self) -> str:
+        """Use PowerShell native dialog when running inside WSL2."""
+        release = platform.uname().release.lower()
+        if 'microsoft' not in release and 'wsl' not in release:
+            return ""
+        ps = (
+            'Add-Type -AssemblyName System.Windows.Forms; '
+            '$d = New-Object System.Windows.Forms.FolderBrowserDialog; '
+            '$d.RootFolder = [System.Environment+SpecialFolder]::MyComputer; '
+            '$d.ShowNewFolderButton = $false; '
+            'if ($d.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK)'
+            '{ Write-Output $d.SelectedPath }'
+        )
+        try:
+            res = subprocess.run(
+                ['powershell.exe', '-NoProfile', '-Command', ps],
+                capture_output=True, text=True, timeout=120
+            )
+            win_path = res.stdout.strip()
+            if not win_path:
+                return ""
+            wsl = subprocess.run(
+                ['wslpath', win_path], capture_output=True, text=True
+            )
+            return wsl.stdout.strip()
+        except Exception:
+            return ""
+
+    def _pick_folder_qt(self) -> str:
+        return QFileDialog.getExistingDirectory(
+            self, t('folder_dialog'), "", QFileDialog.Option(0)
+        )
 
     def _start_scan(self) -> None:
         path = self._path_input.text().strip()

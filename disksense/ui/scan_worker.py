@@ -13,6 +13,7 @@ class ScanWorker(QThread):
         super().__init__()
         self._path = path
         self._cancel = threading.Event()
+        self._was_cancelled = False
 
     def run(self) -> None:
         result = scan(
@@ -31,3 +32,8 @@ class ScanWorker(QThread):
 
     def cancel(self) -> None:
         self._cancel.set()
+        self._was_cancelled = True
+
+    @property
+    def was_cancelled(self) -> bool:
+        return self._was_cancelled

@@ -9,7 +9,7 @@ def init():
     """Auto-detect system language, default to English."""
     global _current
     try:
-        lang = locale.getdefaultlocale()[0] or ''
+        lang = locale.getlocale()[0] or ''
         code = lang[:2].lower()
     except Exception:
         code = 'en'

@@ -169,11 +169,11 @@ class MainWindow(QMainWindow):
         )
 
     def _on_finished(self, result) -> None:
+        was_cancelled = self._worker.was_cancelled if self._worker else False
         self._result = result
         self._worker = None
         self._btn_scan.setEnabled(bool(self._path_input.text().strip()))
         self._btn_stop.setEnabled(False)
-        self._btn_export.setEnabled(True)
 
         self._tree_panel.load(result.root_node)
         self._filelist_panel.load(result.top_files)
@@ -182,20 +182,25 @@ class MainWindow(QMainWindow):
         self._errors_panel.load(result.errors)
         self._details_panel.load(None)
 
-        self._status_label.setText(t(
-            'status_done',
-            duration=result.duration,
-            files=result.total_files,
-            dirs=result.total_dirs,
-            size=format_size(result.total_size),
-        ))
+        if was_cancelled:
+            self._btn_export.setEnabled(False)
+            self._status_label.setText(t('status_cancelled'))
+        else:
+            self._btn_export.setEnabled(True)
+            self._status_label.setText(t(
+                'status_done',
+                duration=result.duration,
+                files=result.total_files,
+                dirs=result.total_dirs,
+                size=format_size(result.total_size),
+            ))
         self._counter_label.setText(
             f"{result.total_files:,} files · {result.total_dirs:,} dirs · {format_size(result.total_size)}"
         )
         logging.info(
-            "Scan done: %d files, %d dirs, %s in %.1fs",
+            "Scan done: %d files, %d dirs, %s in %.1fs (cancelled=%s)",
             result.total_files, result.total_dirs,
-            format_size(result.total_size), result.duration,
+            format_size(result.total_size), result.duration, was_cancelled,
         )
 
     def _on_node_selected(self, node) -> None:

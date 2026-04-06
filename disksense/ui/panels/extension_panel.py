@@ -7,6 +7,15 @@ from i18n import t
 from ui.utils import format_size
 
 
+class NumericItem(QTableWidgetItem):
+    def __lt__(self, other):
+        self_val = self.data(Qt.ItemDataRole.UserRole)
+        other_val = other.data(Qt.ItemDataRole.UserRole)
+        if self_val is not None and other_val is not None:
+            return self_val < other_val
+        return super().__lt__(other)
+
+
 class ExtensionPanel(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -45,15 +54,15 @@ class ExtensionPanel(QWidget):
         self._table.setRowCount(len(stats))
         for row, es in enumerate(stats):
             self._table.setItem(row, 0, QTableWidgetItem(es.extension))
-            count_item = QTableWidgetItem(str(es.count))
+            count_item = NumericItem(str(es.count))
             count_item.setData(Qt.ItemDataRole.UserRole, es.count)
             count_item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
             self._table.setItem(row, 1, count_item)
-            size_item = QTableWidgetItem(format_size(es.total_size))
+            size_item = NumericItem(format_size(es.total_size))
             size_item.setData(Qt.ItemDataRole.UserRole, es.total_size)
             size_item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
             self._table.setItem(row, 2, size_item)
-            pct_item = QTableWidgetItem(f"{es.percentage:.1f}%")
+            pct_item = NumericItem(f"{es.percentage:.1f}%")
             pct_item.setData(Qt.ItemDataRole.UserRole, es.percentage)
             pct_item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
             self._table.setItem(row, 3, pct_item)

@@ -7,6 +7,15 @@ from i18n import t
 from ui.utils import format_size, format_date
 
 
+class NumericItem(QTableWidgetItem):
+    def __lt__(self, other):
+        self_val = self.data(Qt.ItemDataRole.UserRole)
+        other_val = other.data(Qt.ItemDataRole.UserRole)
+        if self_val is not None and other_val is not None:
+            return self_val < other_val
+        return super().__lt__(other)
+
+
 class FileListPanel(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -46,11 +55,11 @@ class FileListPanel(QWidget):
         self._table.setRowCount(len(files))
         for row, fe in enumerate(files):
             self._table.setItem(row, 0, QTableWidgetItem(fe.name))
-            size_item = QTableWidgetItem(format_size(fe.logical_size))
+            size_item = NumericItem(format_size(fe.logical_size))
             size_item.setData(Qt.ItemDataRole.UserRole, fe.logical_size)
             size_item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
             self._table.setItem(row, 1, size_item)
-            disk_item = QTableWidgetItem(format_size(fe.allocated_size))
+            disk_item = NumericItem(format_size(fe.allocated_size))
             disk_item.setData(Qt.ItemDataRole.UserRole, fe.allocated_size)
             disk_item.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
             self._table.setItem(row, 2, disk_item)

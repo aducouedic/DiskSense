@@ -133,7 +133,10 @@ class MainWindow(QMainWindow):
         self._btn_scan.setEnabled(bool(text.strip()) and self._worker is None)
 
     def _browse(self) -> None:
-        path = QFileDialog.getExistingDirectory(self, t('folder_dialog'))
+        path = QFileDialog.getExistingDirectory(
+            self, t('folder_dialog'), "",
+            QFileDialog.Option(0)
+        )
         if path:
             self._path_input.setText(path)
 
